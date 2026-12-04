@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf7f2;
+  --bg-stone: #f2ede4;
+  --bg-card: #ffffff;
+  --ink-primary: #141210;
+  --ink-secondary: #4e4942;
+  --ink-muted: #787168;
+  --accent-vermilion: #d9381e;
+  --accent-vermilion-hover: #b82c15;
+  --accent-vermilion-soft: #fcebdf;
+  --border-warm: #e4ddd1;
+  --border-strong: #cfc5b4;
+  --status-available: #245c3e;
+  --status-available-bg: #eaf3ed;
+  --status-reserved: #8a5300;
+  --status-reserved-bg: #fbf2df;
+}
+
+@theme inline {
+  --color-background: var(--bg-ivory);
+  --color-foreground: var(--ink-primary);
+  --color-stone: var(--bg-stone);
+  --color-card: var(--bg-card);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-vermilion: var(--accent-vermilion);
+  --color-vermilion-hover: var(--accent-vermilion-hover);
+  --color-vermilion-soft: var(--accent-vermilion-soft);
+  --color-border-warm: var(--border-warm);
+  --color-border-strong: var(--border-strong);
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-dm-serif), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background-color: #d9381e;
+  color: #ffffff;
+}
