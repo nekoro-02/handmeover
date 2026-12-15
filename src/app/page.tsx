@@ -13,7 +13,12 @@ import { CLOTHING_CATEGORIES } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { ClothingCard } from "@/components/listings/clothing-card";
 import { ListingGridSkeleton } from "@/components/ui/skeleton";
+import { EditorialReveal, StaggerGrid, StaggerItem } from "@/components/ui/reveal";
+import { HeroEditorial } from "@/components/editorial/hero-editorial";
+import { KineticMarquee } from "@/components/editorial/kinetic-marquee";
 import { GarmentCategoryIcon } from "@/components/editorial/garment-icons";
+import { LookbookTrio } from "@/components/editorial/lookbook-trio";
+import { SwapStepper } from "@/components/editorial/swap-stepper";
 import { FaqAccordion } from "@/components/editorial/faq-accordion";
 import {
   StyleDirectory,
@@ -69,13 +74,13 @@ async function LiveClosetShowcase() {
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="accent" size="lg">
+            <Button asChild variant="accent" size="lg" className="rounded-full">
               <Link href="/closet/new">
                 List your first piece
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline" size="lg" className="rounded-full">
               <Link href="/explore">Open Explore</Link>
             </Button>
           </div>
@@ -125,129 +130,39 @@ async function LiveClosetShowcase() {
 export default function HomePage() {
   return (
     <div className="bg-[#FAF7F2]">
-      {/* 1. Editorial Poster Hero (inspired by HUSH + VLOM + Retro Bloom) */}
-      <section className="relative overflow-hidden border-b border-[#E4DDD1]">
-        <div className="mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 lg:px-8 lg:pb-20 lg:pt-12">
-          {/* Top micro-bar */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DDD1] pb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#787168]">
-            <span>Issue 01 · Circular Wardrobe Exchange</span>
-            <span className="text-[#D9381E]">100% Barter · Zero Checkout</span>
-          </div>
+      {/* 1. Animated Editorial Poster Hero with Lookbook Switcher */}
+      <HeroEditorial />
 
-          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left column thesis */}
-            <div className="lg:col-span-5 space-y-6 z-10">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#CFC5B4] bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141210]">
-                Peer-to-Peer Clothing Barter
-              </p>
-
-              <h1 className="font-editorial text-5xl leading-[1.02] text-[#141210] sm:text-6xl lg:text-7xl">
-                Good clothes deserve another story.
-              </h1>
-
-              <p className="max-w-md text-sm leading-relaxed text-[#4E4942] sm:text-base">
-                Trade garments sitting unworn in your closet for pieces tailored to your
-                current fit and taste. Propose swaps directly with real wardrobes — no
-                prices, no fees.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button asChild variant="accent" size="lg" className="rounded-full px-7">
-                  <Link href="/explore">
-                    Explore the closet
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="rounded-full px-7">
-                  <Link href="/signup">Join HANDMEOVER</Link>
-                </Button>
-              </div>
-            </div>
-
-            {/* Center/Right editorial framed lookbook */}
-            <div className="lg:col-span-7">
-              <div className="relative mx-auto grid max-w-2xl grid-cols-12 gap-4 items-end">
-                {/* Oversized background watermark display type */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none col-span-12 hidden sm:block select-none text-right font-editorial text-7xl tracking-tight text-[#E4DDD1]/80 lg:text-8xl leading-none -mb-6"
-                >
-                  SWAP &amp; WEAR
-                </div>
-
-                <div className="col-span-12 sm:col-span-7 overflow-hidden rounded-lg border border-[#141210] bg-[#E8DFD1] shadow-sm">
-                  <img
-                    src="/images/look-vintage.jpg"
-                    alt="Editorial wardrobe look featuring vintage crewneck and relaxed denim"
-                    className="aspect-[4/5] w-full object-cover object-top"
-                  />
-                </div>
-
-                <div className="col-span-12 sm:col-span-5 flex flex-col justify-between gap-4">
-                  <div className="overflow-hidden rounded-lg border border-[#CFC5B4] bg-white p-3">
-                    <img
-                      src="/images/closet-basket.jpg"
-                      alt="Curated garments folded inside a wire closet basket"
-                      className="aspect-square w-full rounded object-cover"
-                    />
-                    <p className="mt-2.5 text-xs font-medium text-[#141210]">
-                      Curated, laundered &amp; ready for a second life
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg border border-[#141210] bg-[#141210] p-4 text-[#FAF7F2]">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5C7B8]">
-                      How a swap works
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#D4CEC3]">
-                      Pick an item you love, offer 1+ pieces from your own closet, and
-                      confirm handover together.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Category Icon Strip (inspired by Retro Bloom) */}
+      {/* 2. Category Icon Strip */}
       <section className="border-b border-[#E4DDD1] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
+          <StaggerGrid className="grid grid-cols-3 gap-4 sm:grid-cols-6">
             {CLOTHING_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.value}
-                href={`/explore?category=${cat.value}`}
-                className="group flex flex-col items-center gap-2 rounded-lg border border-transparent p-3 text-center transition-colors hover:border-[#E4DDD1] hover:bg-[#FAF7F2]"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E4DDD1] bg-[#FAF7F2] text-[#141210] transition-colors group-hover:border-[#D9381E] group-hover:text-[#D9381E]">
-                  <GarmentCategoryIcon category={cat.value} className="h-9 w-9" />
-                </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141210] group-hover:text-[#D9381E]">
-                  {cat.label}
-                </span>
-              </Link>
+              <StaggerItem key={cat.value}>
+                <Link
+                  href={`/explore?category=${cat.value}`}
+                  className="group flex flex-col items-center gap-2 rounded-lg border border-transparent p-3 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E4DDD1] hover:bg-[#FAF7F2]"
+                >
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E4DDD1] bg-[#FAF7F2] text-[#141210] transition-all duration-300 group-hover:scale-105 group-hover:border-[#D9381E] group-hover:text-[#D9381E]">
+                    <GarmentCategoryIcon category={cat.value} className="h-9 w-9" />
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141210] group-hover:text-[#D9381E]">
+                    {cat.label}
+                  </span>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* 3. Repeating Editorial Ticker Band (inspired by VLOM) */}
-      <div className="overflow-hidden border-b border-[#141210] bg-[#141210] py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF7F2]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 text-center">
-          <span>/ BARTER ONLY</span>
-          <span className="text-[#D9381E]">/ SIZE &amp; STYLE MATCHED</span>
-          <span>/ ATOMIC RESERVATION</span>
-          <span className="text-[#D9381E]">/ DUAL CONFIRMATION</span>
-          <span>/ VERIFIED REVIEWS</span>
-        </div>
-      </div>
+      {/* 3. Smooth Infinite Kinetic Runway Marquee */}
+      <KineticMarquee />
 
-      {/* 4. Color-Blocked Showcase Band + Live Member Closets */}
+      {/* 4. Live Member Closets Showcase */}
       <section className="border-b border-[#E4DDD1] bg-[#EAE3D5]/60">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mx-auto max-w-7xl space-y-8 px-4 py-16 sm:px-6 lg:px-8">
+          <EditorialReveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9381E]">
                 Live From Member Wardrobes
@@ -262,7 +177,7 @@ export default function HomePage() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Button>
-          </div>
+          </EditorialReveal>
 
           <Suspense fallback={<ListingGridSkeleton count={3} />}>
             <LiveClosetShowcase />
@@ -270,16 +185,54 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Editorial Manifesto + Style Vibe Directory (inspired by Simply) */}
+      {/* 5. Style Lookbook Trio ("Swap the Vibe") */}
       <section className="border-b border-[#E4DDD1] bg-[#FAF7F2]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-14">
-          <div className="mx-auto max-w-3xl text-center space-y-4">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 py-16 sm:px-6 lg:px-8">
+          <EditorialReveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="space-y-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9381E]">
+                Editorial Lookbook
+              </p>
+              <h2 className="font-editorial text-3xl text-[#141210] sm:text-4xl">
+                Swap by aesthetic
+              </h2>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-[#4E4942]">
+              Select a silhouette to jump straight into matching garments filtered by
+              style tag.
+            </p>
+          </EditorialReveal>
+
+          <LookbookTrio />
+        </div>
+      </section>
+
+      {/* 6. Interactive 4-Stage Swap Lifecycle Stepper */}
+      <section className="border-b border-[#E4DDD1] bg-[#F2EDE4]/60">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 py-16 sm:px-6 lg:px-8">
+          <EditorialReveal className="max-w-2xl space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9381E]">
+              Interactive Walkthrough
+            </p>
+            <h2 className="font-editorial text-3xl text-[#141210] sm:text-4xl">
+              How every swap moves from proposal to wardrobe
+            </h2>
+          </EditorialReveal>
+
+          <SwapStepper />
+        </div>
+      </section>
+
+      {/* 7. Editorial Manifesto + Style Vibe Directory */}
+      <section className="border-b border-[#E4DDD1] bg-[#FAF7F2]">
+        <div className="mx-auto max-w-7xl space-y-14 px-4 py-16 sm:px-6 lg:px-8">
+          <EditorialReveal className="mx-auto max-w-3xl space-y-4 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9381E]">
               Personal Fit &amp; Aesthetics
             </p>
             <h2 className="font-editorial text-3xl leading-snug text-[#141210] sm:text-5xl">
               Pass on unworn pieces to match{" "}
-              <span className="inline-block rounded-full border border-[#CFC5B4] bg-white px-4 py-0.5 text-2xl sm:text-3xl align-middle text-[#D9381E]">
+              <span className="inline-block rounded-full border border-[#CFC5B4] bg-white px-4 py-0.5 align-middle text-2xl text-[#D9381E] sm:text-3xl">
                 your style
               </span>{" "}
               and evolving wardrobe.
@@ -288,27 +241,27 @@ export default function HomePage() {
               Explore by aesthetic or let your saved sizing preferences automatically rank
               garments that fit you best.
             </p>
-          </div>
+          </EditorialReveal>
 
           <StyleDirectory />
         </div>
       </section>
 
-      {/* 6. Interactive Basket & FAQ + Trust Trio (inspired by Retro Bloom) */}
+      {/* 8. Interactive Basket & FAQ + Trust Trio */}
       <section className="border-b border-[#E4DDD1] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-16">
+        <div className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-[#E4DDD1] bg-[#FAF7F2] p-4">
+            <EditorialReveal className="lg:col-span-5">
+              <div className="group overflow-hidden rounded-lg border border-[#E4DDD1] bg-[#FAF7F2] p-4">
                 <img
                   src="/images/closet-basket.jpg"
                   alt="Neatly folded clothes prepared for exchange"
-                  className="aspect-square w-full rounded-md object-cover"
+                  className="aspect-square w-full rounded-md object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-            </div>
+            </EditorialReveal>
 
-            <div className="lg:col-span-7 space-y-6">
+            <EditorialReveal delay={0.1} className="space-y-6 lg:col-span-7">
               <div className="space-y-1">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9381E]">
                   Exchange Guide
@@ -318,12 +271,12 @@ export default function HomePage() {
                 </h2>
               </div>
               <FaqAccordion />
-            </div>
+            </EditorialReveal>
           </div>
 
           {/* 3 Care & Trust Pillars */}
-          <div className="grid grid-cols-1 gap-6 border-t border-[#E4DDD1] pt-12 md:grid-cols-3">
-            <div className="flex items-start gap-4">
+          <StaggerGrid className="grid grid-cols-1 gap-6 border-t border-[#E4DDD1] pt-12 md:grid-cols-3">
+            <StaggerItem className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E4DDD1] bg-[#FAF7F2] text-[#D9381E]">
                 <Shirt className="h-5 w-5" />
               </div>
@@ -336,9 +289,9 @@ export default function HomePage() {
                   flaw notes.
                 </p>
               </div>
-            </div>
+            </StaggerItem>
 
-            <div className="flex items-start gap-4">
+            <StaggerItem className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E4DDD1] bg-[#FAF7F2] text-[#D9381E]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
@@ -351,9 +304,9 @@ export default function HomePage() {
                   double-booked.
                 </p>
               </div>
-            </div>
+            </StaggerItem>
 
-            <div className="flex items-start gap-4">
+            <StaggerItem className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E4DDD1] bg-[#FAF7F2] text-[#D9381E]">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
@@ -366,24 +319,26 @@ export default function HomePage() {
                   receipt.
                 </p>
               </div>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* 7. Interactive Typographic Category Index */}
+      {/* 9. Interactive Typographic Category Index */}
       <section className="border-b border-[#E4DDD1] bg-[#FAF7F2]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <TypographicCategoryIndex />
+          <EditorialReveal>
+            <TypographicCategoryIndex />
+          </EditorialReveal>
         </div>
       </section>
 
-      {/* 8. Dark Editorial Closing Banner */}
+      {/* 10. Dark Editorial Closing Banner */}
       <section>
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-[#141210] bg-[#141210] p-8 text-[#FAF7F2] sm:p-12">
+          <EditorialReveal className="rounded-lg border border-[#141210] bg-[#141210] p-8 text-[#FAF7F2] sm:p-12">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8 space-y-4">
+              <div className="space-y-4 lg:col-span-8">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F5C7B8]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Circular Fashion, Personal Scale
@@ -397,21 +352,21 @@ export default function HomePage() {
                   wear, and trade directly with members who value longevity and craft.
                 </p>
               </div>
-              <div className="lg:col-span-4 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-                <Button asChild variant="accent" size="lg" className="w-full sm:w-auto rounded-full">
+              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
+                <Button asChild variant="accent" size="lg" className="w-full rounded-full sm:w-auto">
                   <Link href="/signup">Create your account</Link>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
                   size="lg"
-                  className="w-full sm:w-auto rounded-full border-[#4E4942] text-[#FAF7F2] hover:bg-[#2C2723]"
+                  className="w-full rounded-full border-[#4E4942] text-[#FAF7F2] hover:bg-[#2C2723] sm:w-auto"
                 >
                   <Link href="/guidelines">Read exchange rules</Link>
                 </Button>
               </div>
             </div>
-          </div>
+          </EditorialReveal>
         </div>
       </section>
     </div>

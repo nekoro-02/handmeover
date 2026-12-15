@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { DM_Serif_Display, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import { getViewerContext } from "@/lib/queries";
+import { MotionProvider } from "@/components/ui/reveal";
 import { Navbar } from "@/components/layout/navbar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Footer } from "@/components/layout/footer";
@@ -68,9 +69,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSerif.variable} ${manrope.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#141210]">
-        <Suspense fallback={<ChromeFallback>{children}</ChromeFallback>}>
-          <AppChrome>{children}</AppChrome>
-        </Suspense>
+        <MotionProvider>
+          <Suspense fallback={<ChromeFallback>{children}</ChromeFallback>}>
+            <AppChrome>{children}</AppChrome>
+          </Suspense>
+        </MotionProvider>
         <Toaster
           position="bottom-right"
           toastOptions={{

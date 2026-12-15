@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Heart, MapPin, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Heart, MapPin, Sparkles } from "lucide-react";
 import { AVAILABILITY_LABELS, getCategoryLabel, getConditionLabel } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseConfig } from "@/lib/supabase/config";
+import { EDITORIAL_EASE } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -29,8 +31,13 @@ export function ClothingCard({
 }: ClothingCardProps) {
   const [wishlisted, setWishlisted] = useState(initialWishlisted);
   const [toggling, setToggling] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
-  const primaryImage = [...(item.images ?? [])].sort((a, b) => a.sort_order - b.sort_order)[0];
+  const sortedImages = [...(item.images ?? [])].sort(
+    (a, b) => a.sort_order - b.sort_order
+  );
+  const primaryImage = sortedImages[0];
+  const secondaryImage = sortedImages[1];
   const isOwner = Boolean(viewerId && viewerId === item.owner_id);
   const statusMeta = AVAILABILITY_LABELS[item.availability_status];
 
@@ -81,15 +88,42 @@ export function ClothingCard({
   }
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-[#E4DDD1] bg-white transition-all duration-200 hover:border-[#CFC5B4] hover:shadow-sm">
-      <Link href={`/items/${item.id}`} className="relative block aspect-[4/5] bg-[#F2EDE4] overflow-hidden">
+    <article
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="group flex flex-col overflow-hidden rounded-lg border border-[#E4DDD1] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#141210] hover:shadow-md"
+    >
+      <Link
+        href={`/items/${item.id}`}
+        className="relative block aspect-[4/5] overflow-hidden bg-[#F2EDE4]"
+      >
         {primaryImage ? (
-          <img
-            src={primaryImage.public_url}
-            alt={item.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            loading="lazy"
-          />
+          <motion.div
+            animate={{ scale: hovered ? 1.04 : 1 }}
+            transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+            className="relative h-full w-full"
+          >
+            <img
+              src={primaryImage.public_url}
+              alt={item.title}
+              className={cn(
+                "h-full w-full object-cover transition-opacity duration-500",
+                secondaryImage && hovered ? "opacity-0" : "opacity-100"
+              )}
+              loading="lazy"
+            />
+            {secondaryImage && (
+              <img
+                src={secondaryImage.public_url}
+                alt={`${item.title} alternate view`}
+                className={cn(
+                  "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
+                  hovered ? "opacity-100" : "opacity-0"
+                )}
+                loading="lazy"
+              />
+            )}
+          </motion.div>
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#787168]">
             <span className="font-editorial text-lg text-[#4E4942]">{item.title}</span>
@@ -115,10 +149,11 @@ export function ClothingCard({
         </div>
 
         {!isOwner && (
-          <button
+          <motion.button
             type="button"
             onClick={toggleWishlist}
             disabled={toggling}
+            whileTap={{ scale: 0.85 }}
             aria-label={wishlisted ? "Remove from wishlist" : "Save to wishlist"}
             className={cn(
               "absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer",
@@ -128,16 +163,27 @@ export function ClothingCard({
             )}
           >
             <Heart className={cn("h-4 w-4", wishlisted && "fill-current")} />
-          </button>
+          </motion.button>
         )}
+
+        {/* Quick view bar */}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between rounded-md bg-[#141210]/80 px-3 py-2 text-[11px] font-medium text-[#FAF7F2] backdrop-blur-sm transition-all duration-300",
+            hovered ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          )}
+        >
+          <span>Inspect &amp; propose swap</span>
+          <ArrowRight className="h-3.5 w-3.5 text-[#F5C7B8]" />
+        </div>
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-4 space-y-3">
+      <div className="flex flex-1 flex-col justify-between space-y-3 p-4">
         <div className="space-y-1">
           <div className="flex items-start justify-between gap-2">
             <Link
               href={`/items/${item.id}`}
-              className="font-medium text-[#141210] line-clamp-1 hover:text-[#D9381E] transition-colors"
+              className="line-clamp-1 font-medium text-[#141210] transition-colors hover:text-[#D9381E]"
             >
               {item.title}
             </Link>
@@ -152,7 +198,9 @@ export function ClothingCard({
           </p>
 
           {match && match.reasons.length > 0 && (
-            <p className="text-xs text-[#B82C15] pt-0.5 line-clamp-1">{match.reasons[0]}</p>
+            <p className="line-clamp-1 pt-0.5 text-xs text-[#B82C15]">
+              {match.reasons[0]}
+            </p>
           )}
         </div>
 
@@ -160,7 +208,7 @@ export function ClothingCard({
           {item.owner ? (
             <Link
               href={`/u/${item.owner.username}`}
-              className="font-medium text-[#4E4942] hover:text-[#141210] truncate"
+              className="truncate font-medium text-[#4E4942] hover:text-[#141210]"
             >
               @{item.owner.username}
             </Link>
@@ -169,7 +217,7 @@ export function ClothingCard({
           )}
 
           {(item.city || item.owner?.city) && (
-            <span className="inline-flex items-center gap-1 shrink-0">
+            <span className="inline-flex shrink-0 items-center gap-1">
               <MapPin className="h-3 w-3" />
               {item.city ?? item.owner?.city}
             </span>

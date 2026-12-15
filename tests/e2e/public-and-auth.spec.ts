@@ -104,6 +104,22 @@ test.describe("Public experience, responsive layout, and route protection", () =
     expect(body).toHaveProperty("configured");
 
     await page.goto("/", { waitUntil: "networkidle" });
+
+    // Interactive Lookbook Preview switcher
+    const minimalLookBtn = page.getByRole("button", { name: "02 / Minimalist" });
+    await minimalLookBtn.click();
+    await expect(
+      page.getByText("Unlined sand linen tailoring & pleated wool trousers")
+    ).toBeVisible();
+
+    // Interactive 4-stage Swap Stepper
+    const step4Btn = page.getByRole("button", { name: /04.*Dual confirmation/i });
+    await step4Btn.scrollIntoViewIfNeeded();
+    await step4Btn.click();
+    await expect(
+      page.getByRole("heading", { name: "Completed only when both confirm" })
+    ).toBeVisible();
+
     const faqBtn = page.getByRole("button", {
       name: /How do I know a garment will match my size/i,
     });

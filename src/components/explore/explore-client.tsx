@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Filter, Search, Sparkles, X } from "lucide-react";
 import {
   CLOTHING_CATEGORIES,
@@ -162,7 +163,7 @@ export function ExploreClient({
             aria-label="Sort discovery feed"
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value as SortMode)}
-            className="h-10 rounded-md border border-[#CFC5B4] bg-white px-3 text-xs font-medium text-[#141210]"
+            className="h-10 rounded-md border border-[#CFC5B4] bg-white px-3 py-2 text-xs font-medium leading-none text-[#141210]"
           >
             {viewerProfile && <option value="recommended">Recommended for you</option>}
             <option value="newest">Recently added</option>
@@ -180,111 +181,133 @@ export function ExploreClient({
         </div>
       </div>
 
-      {/* Category quick pills */}
+      {/* Category quick pills with shared layoutId indicator */}
       <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setCategory("")}
-          className={cn(
-            "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-            !category
-              ? "border-[#141210] bg-[#141210] text-[#FAF7F2]"
-              : "border-[#CFC5B4] bg-white text-[#4E4942] hover:border-[#141210]"
-          )}
-        >
-          All pieces
-        </button>
-        {CLOTHING_CATEGORIES.map((c) => (
-          <button
-            key={c.value}
-            type="button"
-            onClick={() => setCategory(category === c.value ? "" : c.value)}
-            className={cn(
-              "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-              category === c.value
-                ? "border-[#D9381E] bg-[#D9381E] text-white"
-                : "border-[#CFC5B4] bg-white text-[#4E4942] hover:border-[#141210]"
-            )}
-          >
-            {c.label}
-          </button>
-        ))}
+        {[
+          { value: "", label: "All pieces" },
+          ...CLOTHING_CATEGORIES.map((c) => ({ value: c.value, label: c.label })),
+        ].map((pill) => {
+          const active = category === pill.value;
+          return (
+            <button
+              key={pill.value || "all"}
+              type="button"
+              onClick={() =>
+                setCategory(pill.value === "" ? "" : category === pill.value ? "" : pill.value)
+              }
+              className={cn(
+                "relative rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                active
+                  ? "border-[#141210] text-[#FAF7F2]"
+                  : "border-[#CFC5B4] bg-white text-[#4E4942] hover:border-[#141210]"
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId="explore-category-pill"
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className={cn(
+                    "absolute inset-0 rounded-full",
+                    pill.value === "" ? "bg-[#141210]" : "bg-[#D9381E]"
+                  )}
+                />
+              )}
+              <span className="relative z-10">{pill.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Expandable filters */}
-      {showFilters && (
-        <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#E4DDD1] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5">
-            <label htmlFor="filter-size" className="text-xs font-semibold text-[#4E4942]">
-              Size
-            </label>
-            <select
-              id="filter-size"
-              value={size}
-              onChange={(e) => setSize(e.target.value)}
-              className="h-9 w-full rounded-md border border-[#CFC5B4] bg-white px-3 text-sm"
-            >
-              <option value="">Any size</option>
-              {availableSizes.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </div>
+      <AnimatePresence>
+        {showFilters && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden"
+          >
+            <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#E4DDD1] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="space-y-1.5">
+                <label htmlFor="filter-size" className="text-xs font-semibold text-[#4E4942]">
+                  Size
+                </label>
+                <select
+                  id="filter-size"
+                  value={size}
+                  onChange={(e) => setSize(e.target.value)}
+                  className="h-9 w-full rounded-md border border-[#CFC5B4] bg-white px-3 text-sm"
+                >
+                  <option value="">Any size</option>
+                  {availableSizes.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="filter-condition" className="text-xs font-semibold text-[#4E4942]">
-              Condition
-            </label>
-            <select
-              id="filter-condition"
-              value={condition}
-              onChange={(e) => setCondition(e.target.value)}
-              className="h-9 w-full rounded-md border border-[#CFC5B4] bg-white px-3 text-sm"
-            >
-              <option value="">Any condition</option>
-              {CLOTHING_CONDITIONS.map((cond) => (
-                <option key={cond.value} value={cond.value}>
-                  {cond.label}
-                </option>
-              ))}
-            </select>
-          </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="filter-condition"
+                  className="text-xs font-semibold text-[#4E4942]"
+                >
+                  Condition
+                </label>
+                <select
+                  id="filter-condition"
+                  value={condition}
+                  onChange={(e) => setCondition(e.target.value)}
+                  className="h-9 w-full rounded-md border border-[#CFC5B4] bg-white px-3 text-sm"
+                >
+                  <option value="">Any condition</option>
+                  {CLOTHING_CONDITIONS.map((cond) => (
+                    <option key={cond.value} value={cond.value}>
+                      {cond.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="filter-style" className="text-xs font-semibold text-[#4E4942]">
-              Style
-            </label>
-            <select
-              id="filter-style"
-              value={style}
-              onChange={(e) => setStyle(e.target.value)}
-              className="h-9 w-full rounded-md border border-[#CFC5B4] bg-white px-3 text-sm"
-            >
-              <option value="">Any style</option>
-              {STYLE_TAGS.map((tag) => (
-                <option key={tag} value={tag}>
-                  {tag}
-                </option>
-              ))}
-            </select>
-          </div>
+              <div className="space-y-1.5">
+                <label htmlFor="filter-style" className="text-xs font-semibold text-[#4E4942]">
+                  Style
+                </label>
+                <select
+                  id="filter-style"
+                  value={style}
+                  onChange={(e) => setStyle(e.target.value)}
+                  className="h-9 w-full rounded-md border border-[#CFC5B4] bg-white px-3 text-sm"
+                >
+                  <option value="">Any style</option>
+                  {STYLE_TAGS.map((tag) => (
+                    <option key={tag} value={tag}>
+                      {tag}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="filter-location" className="text-xs font-semibold text-[#4E4942]">
-              City or region
-            </label>
-            <Input
-              id="filter-location"
-              value={locationFilter}
-              onChange={(e) => setLocationFilter(e.target.value)}
-              placeholder="e.g. Brooklyn"
-              className="h-9"
-            />
-          </div>
-        </div>
-      )}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="filter-location"
+                  className="text-xs font-semibold text-[#4E4942]"
+                >
+                  City or region
+                </label>
+                <Input
+                  id="filter-location"
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                  placeholder="e.g. Brooklyn"
+                  className="h-9"
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Personalization transparency banner */}
       {viewerProfile &&
